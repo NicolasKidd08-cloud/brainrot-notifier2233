@@ -1,0 +1,39 @@
+-- Define a global table to store potential high-value job IDs
+local job_ids_to_attempt = {}
+
+-- A function to simulate detecting a new high-value job
+function detect_new_job(job_id, money_per_second)
+    if money_per_second >= 5000000 then -- Checks if it's a "5M" equivalent job
+        print(string.format("🟢 DETECTED: High-value job found! ID: %s, Value: %d", job_id, money_per_second))
+        table.insert(job_ids_to_attempt, job_id)
+        -- After detection, we immediately try to join it
+        attempt_to_join(job_id) 
+        return true
+    else
+        print(string.format("🟡 Skipped low-value job. Value: %d", money_per_second))
+        return false
+    end
+end
+
+-- The function that *simulates* the join attempt
+function attempt_to_join(target_job_id)
+    print("--------------------------------------------------")
+    print(string.format("⚡ ATTEMPTING TO JOIN JOB ID: %s", target_job_id))
+    print("Note: This is a simulation. Actual join logic requires game API.")
+    print("--------------------------------------------------")
+    
+    -- In a real environment, this is where your environment's API call would go,
+    -- such as a function like:
+    -- GameAPI.JoinSession(target_job_id)
+end
+
+-- === SIMULATION START ===
+-- Simulate processing a few logs
+print("--- Starting Log Processing Simulation ---")
+
+detect_new_job("523561536F4C544C59317A454852525244716155306B326F7867614D6841334D4531", 1800000) -- $1.8M
+detect_new_job("7335784A4424F544C4B537A45324F784A44716155306B326F7867614D6841334D4531", 6355000)  -- $6.3M (Should trigger join)
+detect_new_job("99887766554433221100AABBCCDDEEFF", 4500000) -- $4.5M
+
+print("\n--- Simulation Complete ---")
+print(string.format("Total high-value jobs detected and attempted: %d", #job_ids_to_attempt))
